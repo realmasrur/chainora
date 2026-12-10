@@ -1,0 +1,2 @@
+import {getAssets} from "@/lib/markets";import Markets from "@/components/Markets";export const dynamic="force-dynamic";
+export default async function Page(){const r=await getAssets("popular");return <div><h1 className="text-3xl sm:text-4xl font-light mb-1">Markets</h1><p className="text-sm text-neutral-500 mb-6">Solana tokens and tokenized stocks, priced in USD.</p><Markets initial={r.assets} live0={r.live} note0={r.note}/></div>}

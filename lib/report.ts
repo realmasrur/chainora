@@ -1,0 +1,5 @@
+import {getInsights} from "./engine";import {detect} from "./insights";import {staticSvg} from "./chartSvg";
+export async function weekly(){const {source,items:all}=await getInsights();const items=all.slice(0,6);const s="font-family:Arial,sans-serif";
+ const html=`<div style="${s};max-width:600px;margin:auto;background:#F6F6F6;padding:24px"><h1 style="font-weight:300;font-size:28px">Chainora weekly: Solana liquidity</h1><p style="color:#777;font-size:12px">${source.live?"":"Demo data. "}Not financial advice.</p>`+
+ items.map(i=>`<div style="background:#fff;border-radius:24px;padding:20px;margin:16px 0"><div style="color:#E8590C;font-size:12px">${i.type}</div><h2 style="font-size:18px;margin:6px 0">${i.headline}</h2>${staticSvg(i.chartSpec)}<p style="font-size:14px">${i.whatHappened} ${i.context}</p><p style="font-size:13px;color:#555"><b>Why it matters:</b> ${i.whyItMatters}</p><p style="font-size:12px;color:#999">${i.caveat}</p></div>`).join("")+`</div>`;
+ return{items,html,live:source.live,generatedAt:new Date().toISOString()}}

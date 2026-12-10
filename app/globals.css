@@ -1,0 +1,26 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{background:#F6F6F6 radial-gradient(#0000000f 1px,transparent 1px) 0 0/16px 16px;font-family:var(--font-sans),system-ui,sans-serif;color:#111}
+.card{background:#fff;border:1px solid #0000000d;border-radius:1.5rem;box-shadow:0 1px 2px #0000000a,0 12px 32px -12px #0000001a}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.2s ease forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
+.fade{animation:f .8s ease both}@keyframes f{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+html{scroll-behavior:smooth}
+button,a{transition:background-color .2s,color .2s,border-color .2s,opacity .2s,box-shadow .2s,transform .15s}
+button:active:not(:disabled){transform:scale(.98)}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.on{opacity:1;transform:none}
+.fade-up{animation:fu .5s cubic-bezier(.2,.7,.2,1) backwards}@keyframes fu{from{opacity:0;transform:translateY(12px)}}
+.page-in{animation:fu .45s cubic-bezier(.2,.7,.2,1) backwards}
+.pop{animation:pop .2s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top right}@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.fade-in{animation:fi .2s ease backwards}@keyframes fi{from{opacity:0}}
+@media print{.reveal{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.print-only{display:none}
+@media print{header,footer,nav,.no-print{display:none!important}.print-only{display:block!important}body{background:#fff!important}.card{box-shadow:none!important;break-inside:avoid}.draw{stroke-dashoffset:0!important;animation:none!important}.fade,.fade-up,.page-in{animation:none!important}body.print-one .reveal{display:none!important}body.print-one .reveal:has(.print-this){display:block!important}body.print-one .grid{display:block!important}}
+.logo-pulse{animation:lp 1.6s ease-in-out infinite}@keyframes lp{0%,100%{opacity:.35;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+.load-bar{animation:lb 1.2s cubic-bezier(.4,0,.2,1) infinite}@keyframes lb{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+@media (prefers-reduced-motion:reduce){.logo-pulse,.load-bar{animation:none!important}}
+@media print{body.print-one .print-chrome{display:none!important}}
