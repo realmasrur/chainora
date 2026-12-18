@@ -1,0 +1,1 @@
+module.exports={content:["./app/**/*.tsx","./components/**/*.tsx"],theme:{extend:{colors:{accent:"#E8590C",tint:"#FDEDE4",blue:"#3B82F6"},fontFamily:{sans:["var(--font-sans)","system-ui","sans-serif"]}}}};
